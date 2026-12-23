@@ -31,6 +31,30 @@ Python code that turns a list of coding tricks into **animated YouTube Shorts** 
 | 13 | Java Stream Tricks | `groupingBy`+`counting`, `joining`, `IntStream` |
 | 14 | HackerRank Tricks I Wish I Knew | read until EOF, `Integer ==` trap, `Math.floorMod` |
 
+## New: interview shorts and a full app video
+
+| # | Video | Made with |
+|---|---|---|
+| 43 | 3 VS Code Cheat Codes | `interview_render.py` |
+| 44 | Microsoft interview: Process vs Thread | `interview_render.py` |
+| 45 | 3 Free VS Code Extensions | `interview_render.py` |
+| 46 | Microsoft interview: Database Deadlock | `interview_render.py` |
+| 47 | Microsoft interview: SQL JOINs | `interview_render.py` |
+| 48 | Full video: Build a Fintech App, Login to Logout | `full_video/` + `fintech-app/` |
+
+- [`fintech-app/`](fintech-app) is the full source of the demo app (Expo, React Native, TypeScript).
+- `full_video/record.py` runs the app, checks every step and saves the screens. `full_video/make_full.py` turns them into the video.
+
+```bash
+pip install cairocffi numpy pillow pygments playwright   # plus ffmpeg and the Inter font
+python interview_render.py 47_ms_sql_joins               # render one short into reels/
+
+# full video: build the app for web, serve it, record it, render it
+cd fintech-app && npm install && npx expo export --platform web --output-dir /tmp/web && cd ..
+python -m http.server 8099 --directory /tmp/web &
+cd full_video && python record.py && python make_full.py render
+```
+
 ## Run it
 
 ```bash
