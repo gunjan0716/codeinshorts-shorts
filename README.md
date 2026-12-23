@@ -41,6 +41,20 @@ Python code that turns a list of coding tricks into **animated YouTube Shorts** 
 | 46 | Microsoft interview: Database Deadlock | `interview_render.py` |
 | 47 | Microsoft interview: SQL JOINs | `interview_render.py` |
 | 48 | Full video: Build a Fintech App, Login to Logout | `full_video/` + `fintech-app/` |
+| 49 | Microsoft interview: What Happens When You Type a URL? | `interview_batch2.py` |
+| 50 | Microsoft interview: How Does a HashMap Work? | `interview_batch2.py` |
+| 51 | Microsoft interview: Mutex vs Semaphore | `interview_batch2.py` |
+| 52 | Microsoft interview: TCP vs UDP | `interview_batch2.py` |
+| 53 | Microsoft interview: 2 Infinite Loops on 1 CPU Core | `interview_batch2.py` |
+| 54 | Microsoft interview: ACID Properties | `interview_batch2.py` |
+| 55 | Microsoft interview: Virtual Memory | `interview_batch2.py` |
+| 56 | Microsoft interview: 4 Pillars of OOP | `interview_batch2.py` |
+| 57 | Microsoft interview: Garbage Collection | `interview_batch2.py` |
+| 58 | Microsoft interview: LRU Cache | `interview_batch2.py` |
+| 59 | Microsoft interview: Page Fault | `interview_batch2.py` |
+| 60 | Microsoft interview: Aggregation vs Composition | `interview_batch2.py` |
+| 61 | Microsoft interview: Thrashing | `interview_batch2.py` |
+| 62 | Microsoft interview: ConcurrentHashMap Locking | `interview_batch2.py` |
 
 - [`fintech-app/`](fintech-app) is the full source of the demo app (Expo, React Native, TypeScript).
 - `full_video/record.py` runs the app, checks every step and saves the screens. `full_video/make_full.py` turns them into the video.
@@ -48,6 +62,7 @@ Python code that turns a list of coding tricks into **animated YouTube Shorts** 
 ```bash
 pip install cairocffi numpy pillow pygments playwright   # plus ffmpeg and the Inter font
 python interview_render.py 47_ms_sql_joins               # render one short into reels/
+python interview_batch2.py 49_ms_url                     # same for shorts 49 to 62
 
 # full video: build the app for web, serve it, record it, render it
 cd fintech-app && npm install && npx expo export --platform web --output-dir /tmp/web && cd ..

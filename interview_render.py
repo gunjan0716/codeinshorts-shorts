@@ -46,8 +46,13 @@ def editor(d,y,title,states,t,h,sz=36,keys=None,press=None,install=None):
     d.text(str(i+1),104,yy,sz*.8,(.34,.38,.5),'c',MONO,False); x=136
     for sp in ln:
       d.font(sz,MONO,False); w=d.tw(sp[0])
-      if len(sp)>2 and sp[2]:
-        p=ease((t-cur[0])/.25); d.rr(x-4,yy-sz*.95,(w+8),sz*1.32,7,sp[2],None,fa=.42*p)
+      k=[q is sp for q in ln].index(True); prev=ln[k-1] if k else None
+      if len(sp)>2 and sp[2] and not (prev and len(prev)>2 and prev[2]==sp[2]):
+        full=0
+        for q in ln[k:]:
+          if len(q)<3 or q[2]!=sp[2]: break
+          full+=d.tw(q[0])
+        p=ease((t-cur[0])/.25); d.rr(x-4,yy-sz*.95,(full+8),sz*1.32,7,sp[2],None,fa=.42*p)
       d.text(sp[0],x,yy,sz,sp[1],f=MONO,b=False)
       if len(sp)>3:
         d.col(RED); d.c.set_line_width(4); d.c.move_to(x,yy+12)
@@ -256,7 +261,7 @@ def main():
     sf=C.ImageSurface(C.FORMAT_RGB24,W,H);c=C.Context(sf);c.set_source_surface(bg);c.paint();frame(D(c),R[k],t);return sf
   if sys.argv[1]=='test':
     for k in ids:
-      ts=[1.8]+[HK+i*IT+x for i in range(3) for x in(2.9,6.8)]+[HK+3*IT+2]
+      ts=[1.8]+[HK+i*IT+x for i in range(3) for x in(2.9,7.3)]
       sh=C.ImageSurface(C.FORMAT_RGB24,8*400,711);c=C.Context(sh)
       for j,t in enumerate(ts): c.save();c.translate(j*400,0);c.scale(400/W,400/W);c.set_source_surface(draw(k,t));c.paint();c.restore()
       sh.write_to_png(f"reels/test_{k}.png")
