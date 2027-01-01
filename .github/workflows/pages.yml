@@ -1,0 +1,79 @@
+name: Deploy app demos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'fintech-app/**'
+      - 'react-local-app/**'
+      - 'login-pages/**'
+      - 'loaders/**'
+      - 'flutter-shop-app/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: { group: pages, cancel-in-progress: true }
+
+env:
+  BASE: /${{ github.event.repository.name }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: mkdir -p public && cp -r site/index.html site/img public/
+
+      - name: React apps
+        run: |
+          build() {
+            (cd "$1" && npm ci --no-audit --no-fund && npm run build)
+            cp -r "$1/dist" "public/$2"
+          }
+          build react-local-app local-search
+          build login-pages/react login-react
+          build loaders/react loaders-react
+
+      - name: Fintech app (Expo web)
+        working-directory: fintech-app
+        run: |
+          npm ci --no-audit --no-fund
+          jq --arg base "$BASE/fintech" '.expo.experiments.baseUrl = $base' app.json > app.tmp && mv app.tmp app.json
+          CI=1 npx expo export --platform web
+          cp -r dist ../public/fintech
+
+      - name: Flutter apps
+        run: |
+          build() {
+            (cd "$1" && flutter create --platforms=web --project-name "$3" . && flutter build web --release --base-href "$BASE/$2/")
+            cp -r "$1/build/web" "public/$2"
+          }
+          build flutter-shop-app shop loomera_shop
+          build login-pages/flutter login-flutter smart_login_pages
+          build loaders/flutter loaders-flutter smart_loaders
+
+      - name: Titles and link previews
+        run: python3 site/tags.py public "https://${{ github.repository_owner }}.github.io$BASE"
+
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: public }
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
